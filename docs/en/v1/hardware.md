@@ -40,7 +40,7 @@ Workloads can run on all nodes, including master nodes (taints removed).
 - **OS**: TrueNAS (installed instead of stock firmware) on 128 GB SSD
 - **Storage**: 2x 10 TB WD Red Plus in ZFS mirror
 - **Connection**: Ethernet directly into a dedicated MikroTik port (not through the switch)
-- **Purpose**: data storage only – cluster backups, media files (Plex, *arr stack), S3 data, torrents, shared folder for direct laptop access
+- **Purpose**: data storage for cluster backups, S3 data and a shared folder accessible from the laptop. Applications use NFS for Immich photos and videos, Kiwix offline libraries, the media collection shared by Jellyfin, Navidrome and the *arr apps, and downloads from qBittorrent and slskd.
 - **Principle**: no services run on the NAS – all services run in the k3s cluster and access the NAS over the network for data
 
 ## Networking equipment
@@ -56,11 +56,3 @@ The primary network device for the cluster. A 1 Gbit router responsible for all 
 ### Keenetic Starter
 
 A 100 Mbit WiFi router. Connects to the home WiFi as a bridge and provides internet to the cluster via cable through MikroTik. Also broadcasts its own WiFi network for accessing public cluster services. The 100 Mbit limitation was a deliberate choice to save on cost, since heavy internet traffic is not expected. Chosen as a budget solution to avoid running Ethernet cable across the apartment.
-
-<!-- ## Photos -->
-<!-- ### Overview -->
-<!-- ![Cluster overview](../../images/v1/cluster-overview.jpg) -->
-<!-- ### Rear view (cables) -->
-<!-- ![Cables](../../images/v1/cluster-cables.jpg) -->
-<!-- ### Node labels -->
-<!-- ![Labels](../../images/v1/node-labels.jpg) -->

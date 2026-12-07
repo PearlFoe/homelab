@@ -78,10 +78,9 @@ The single point of management for all cluster networking:
 - **DHCP** – assigns IP addresses to nodes (or static assignments)
 - **Routing** – manages traffic between the cluster and the internet
 - **Firewall** – traffic filtering rules
-- **DNS** (optional) – if configured
 - **WireGuard client** – maintains a persistent tunnel to VPS (WireGuard server) for remote cluster access
 
-All cluster network configuration is intentionally concentrated here to have a single point of configuration.
+
 
 ### Cudy Switch – switch
 
@@ -94,7 +93,7 @@ Connected directly to a dedicated MikroTik port. Used exclusively as data storag
 ## Why this architecture
 
 - **WiFi bridge instead of cable**: didn't want to run Ethernet across the entire apartment. A cheap Keenetic Starter in bridge mode solved the problem at minimal cost.
-- **All logic on MikroTik**: to avoid spreading configuration across multiple devices. A single point of configuration is easier to manage and debug.
+- **Central routing**: MikroTik manages the routes and firewall rules for the cluster network.
 - **Unmanaged switch**: a managed one isn't needed with the current setup. All management is on MikroTik.
 
 ## Cluster access
@@ -144,5 +143,14 @@ This network is not used for cluster administration – cable to MikroTik or Wir
 - **VPN speed**: WireGuard via VPS is suitable for management but not for bulk data transfer.
 - **No channel redundancy**: if WiFi or Keenetic goes down, the cluster loses internet access.
 
-<!-- ## Logical network diagram -->
-<!-- TODO: add subnet descriptions, IP addresses, DHCP/static, DNS -->
+## Access by domain name
+
+On the LAN or over WireGuard, clients query Technitium DNS. For a web application such as `home.pearlfoe.net`, DNS returns `192.168.100.204`. MetalLB advertises that address on the LAN for the Traefik Service. The browser then connects to Traefik, which terminates TLS and selects the backend Service using the hostname in the HTTPRoute.
+
+```mermaid
+graph LR
+    C["Client"] -->|DNS| D["Technitium"]
+    D -.->|192.168.100.204| C
+    C -->|HTTPS| T["Traefik"]
+    T -->|HTTPRoute| S["Service"]
+```

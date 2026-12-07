@@ -4,10 +4,12 @@
 
 The first version of the home cluster. Four mini PCs joined into a k3s cluster, with a dedicated router and internet access via a WiFi bridge.
 
+Ansible configures the nodes and k3s. Helmfile manages the cluster services and applications. Clients reach web applications through one Traefik gateway. The [network diagram](network.md) shows how DNS and HTTPS fit together.
+
 ## Goals and principles
 
 - **Budget cluster** for learning Kubernetes and self-hosting
-- **Single point of network management** – all network configuration is concentrated on MikroTik
+- **MikroTik** manages routing, DHCP and firewall rules
 - **Automation via Ansible** – repeatable and idempotent configuration, no manual repetition across nodes
 - **No cable across the apartment** – WiFi bridge for internet access instead of running Ethernet
 - **Flexibility** – workloads can run on any node, including master nodes
@@ -45,6 +47,7 @@ graph LR
 
 | Version | Date | Changes |
 |---------|------|---------|
+| v1.5 | December 2026 | Helmfile-managed applications, Longhorn and NFS storage, internal DNS and a shared HTTPS gateway |
 | v1.4 | June 2026 | Node upgrade: 24 GB RAM and 1 TB SSD per node, external Kingston SSD removed |
 | v1.3 | June 2026 | Keenetic WiFi network for accessing public cluster services |
 | v1.2 | May 2026 | Remote access via WireGuard VPN (rented VPS), local access via cable |
